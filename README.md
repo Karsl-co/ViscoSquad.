@@ -15,3 +15,7 @@ El catálogo se sincroniza desde [RustCraft-Catalog](https://github.com/Posho072
 Las nuevas revisiones de modpacks se instalan manualmente en una instancia independiente.
 
 Basado en Orbyn. No afiliado a Mojang ni Microsoft.
+
+
+jijjii
+
