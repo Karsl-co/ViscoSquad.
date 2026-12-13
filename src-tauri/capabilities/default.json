@@ -1,0 +1,44 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permisos de mínimo privilegio para la ventana principal de Orbyn Launcher",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:allow-minimize",
+    "core:window:allow-maximize",
+    "core:window:allow-unmaximize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-is-maximized",
+    "core:window:allow-is-focused",
+    "core:window:allow-is-minimized",
+    "core:window:allow-start-dragging",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "updater:default",
+    "process:default",
+    "process:allow-restart",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://orblrch.lat" },
+        { "url": "https://orblrch.lat/*" },
+        { "url": "https://github.com/Karsl-co/orbyn-releases" },
+        { "url": "https://github.com/Karsl-co/orbyn-releases/*" },
+        { "url": "https://github.com/Karsl-co/Orbyn/*" },
+        { "url": "https://adoptium.net/*" },
+        { "url": "https://microsoft.com/*" },
+        { "url": "https://*.microsoft.com/*" },
+        { "url": "https://login.live.com/*" },
+        { "url": "https://modrinth.com/*" },
+        { "url": "https://*.curseforge.com/*" },
+        { "url": "https://es.namemc.com/*" },
+        { "url": "https://namemc.com/*" },
+        { "url": "https://www.40servidoresmc.es/*" },
+        { "url": "https://40servidoresmc.es/*" }
+      ]
+    }
+  ]
+}

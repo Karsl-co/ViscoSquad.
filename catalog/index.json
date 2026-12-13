@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-13T18:30:15Z",
+  "news": [],
+  "modpacks": [
+    {
+      "id": "visco-2",
+      "name": "Viscoland",
+      "summary": "Server de la viscoSquad",
+      "author": "Posho",
+      "icon": "assets/modpacks/visco-2.jpg",
+      "tags": [],
+      "featured": true,
+      "retired": false,
+      "latest": {
+        "version": "1.0.0",
+        "minecraft": "1.20.1",
+        "loader": "forge",
+        "loaderVersion": "47.4.28",
+        "updatedAt": "2026-12-13T18:26:54.948Z",
+        "size": 23833,
+        "javaMajor": 17
+      },
+      "detail": "modpacks/visco-2.json",
+      "updatedAt": "2026-12-13T18:26:54.948Z"
+    }
+  ]
+}

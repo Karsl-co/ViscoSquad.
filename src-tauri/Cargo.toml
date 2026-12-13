@@ -1,0 +1,61 @@
+[package]
+name = "viscosquad-launcher"
+version = "1.0.1"
+description = "ViscoSquad — Minecraft Launcher para Windows"
+authors = ["ViscoSquad"]
+homepage = "https://github.com/Posho07208/RustCraft-Catalog"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "viscosquad_launcher_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-process = "2"
+tauri-plugin-updater = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util", "net", "process", "sync", "time"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "multipart", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+sha1 = "0.10"
+sha2 = "0.10"
+hex = "0.4"
+uuid = { version = "1", features = ["v4", "v3", "serde"] }
+zip = "2"
+flate2 = "1"
+tar = "0.4"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+webp = { version = "0.3", default-features = false }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+futures-util = "0.3"
+url = "2"
+sysinfo = "0.33"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", features = ["apple-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service", "crypto-rust"] }
+
+[profile.release]
+# Perfil release estándar sin strip/opt-level="s" para evitar falsos positivos heurísticos
+# de Windows Defender (Wacatac/packed-entropy) en ejecutables Rust sin firma EV.
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+strip = false

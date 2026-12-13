@@ -1,0 +1,77 @@
+name: Release Orbyn
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    strategy:
+      fail-fast: false
+      # tauri-action merges latest.json; serialize uploads to avoid lost platforms.
+      max-parallel: 1
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            bundles: nsis,msi
+    runs-on: ${{ matrix.os }}
+    env:
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+      TAURI_SIGNING_PUBLIC_KEY: ${{ vars.TAURI_SIGNING_PUBLIC_KEY }}
+      ORBYN_MSA_CLIENT_ID: ${{ secrets.ORBYN_MSA_CLIENT_ID }}
+      ORBYN_CURSEFORGE_API_KEY: ${{ secrets.ORBYN_CURSEFORGE_API_KEY }}
+      ORBYN_RELEASE_API: https://api.github.com/repos/${{ github.repository }}/releases/latest
+      ORBYN_RELEASE_PAGE: https://github.com/${{ github.repository }}/releases/latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+          key: ${{ matrix.target }}
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev libsecret-1-dev libxdo-dev
+      - run: npm ci
+      - name: Validate tag and configure signed updater
+        run: node scripts/release-config.mjs
+      - run: npm run typecheck
+      - name: Build and upload installers and latest.json
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: Orbyn ${{ github.ref_name }}
+          releaseBody: 'Instaladores oficiales de Orbyn. Actualizaciones verificadas mediante firma Tauri.'
+          releaseDraft: true
+          prerelease: false
+          includeUpdaterJson: true
+          args: --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} --config src-tauri/.release-config.json
+  publish:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish only after every platform succeeds
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release edit "$TAG" --draft=false --latest

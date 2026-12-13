@@ -1,0 +1,20 @@
+VISCO SQUAD / WINDOWS
+====================
+
+Esta carpeta contiene ViscoSquad: una copia independiente del launcher.
+El launcher original sigue en la carpeta "launcher".
+
+Incluye:
+- Interfaz rediseñada en verde oscuro y lima.
+- Nombre e icono ViscoSquad.
+- Catálogo central RustCraft conectado con Viscoland.
+- Cuentas, datos e instaladores separados del launcher original.
+- Código fuente y editor local del catálogo.
+
+Abrir en desarrollo: Abrir-ViscoSquad.bat
+Generar instaladores Windows: Compilar-ViscoSquad.bat
+
+Documentación: docs\COMUNIDAD-WINDOWS.md
+Editor de catálogo: npm run catalog:edit
+
+No se ha subido ni publicado nada.

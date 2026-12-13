@@ -1,0 +1,67 @@
+/* Community edition: solid surfaces, editorial hierarchy and mint accents. */
+:root {
+  --community-mint: #b8f675;
+}
+.community-sidebar { position: absolute; left: 0; top: 0; bottom: 0; width: 224px; z-index: 45; background: #111816; border-right: 1px solid #26312b; padding: 27px 18px 18px; display: flex; flex-direction: column; color: #c5cec7; }
+.community-brand { display: flex; align-items: center; gap: 12px; text-align: left; color: #f2f6ef; margin: 0 5px 38px; }
+.community-brand > span { font-size: 21px; font-weight: 750; letter-spacing: -1px; }
+.community-brand small { display: block; font-size: 8px; letter-spacing: 1.4px; color: #98a294; margin-top: 3px; }
+.community-eyebrow { color: #849386; font-size: 10px; letter-spacing: 2px; font-weight: 650; margin-bottom: 12px; }
+.community-sidebar nav { display: grid; gap: 5px; }
+.community-sidebar nav button, .community-sidebar footer button, .community-quick button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border-radius: 8px; text-align: left; font-size: 12px; transition: background .18s; }
+.community-sidebar button:hover { background: #253128; }
+.community-sidebar nav button[aria-current] { background: #b8f675; color: #17210f; font-weight: 650; }
+.community-create { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 11px; padding: 12px 4px; border: 1px dashed #465441; border-radius: 8px; margin: 22px 0; }
+.community-quick { flex: 1; min-height: 0; overflow: auto; }
+.community-quick p { color: #7f8f80; font-size: 11px; padding: 10px; }
+.community-quick button span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.community-dot { width: 6px; height: 6px; border-radius: 50%; background: #5f7062; display: inline-block; flex-shrink: 0; }
+.community-dot.live { background: #b8f675; }
+.community-sidebar footer { border-top: 1px solid #29332b; padding-top: 10px; margin-top: 10px; }
+.community-home { height: 100%; overflow-y: auto; padding: 92px 36px 36px 260px; background: #0b100e; color: #edf3eb; }
+.community-page-heading, .community-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+.community-page-heading h1 { font-size: clamp(28px, 3vw, 44px); font-weight: 600; line-height: 1.1; }
+.community-page-heading h1 span { color: #b8f675; }
+.community-platform { display: flex; gap: 9px; align-items: center; color: #9eac9f; font-size: 11px; border: 1px solid #2a352c; padding: 9px 12px; border-radius: 6px; }
+.community-feature { position: relative; isolation: isolate; min-height: 280px; border-radius: 16px; overflow: hidden; border: 1px solid #3c4b34; background: #19251b; }
+.community-feature-art { position: absolute; inset: 0; z-index: -2; }
+.community-feature::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #142117 0%, #142117d9 38%, #14211720 100%); z-index: -1; }
+.community-feature-content { padding: 36px; max-width: 78%; }
+.community-tag { font-size: 9px; letter-spacing: 2px; color: #c7edab; }
+.community-feature h2 { font-size: clamp(25px, 3vw, 42px); font-weight: 650; margin: 15px 0 10px; overflow-wrap: anywhere; }
+.community-feature p { font-size: 12px; color: #bdccba; }
+.community-actions { display: flex; gap: 10px; margin-top: 28px; }
+.community-primary, .community-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 8px; padding: 13px 20px; font-size: 12px; font-weight: 650; }
+.community-primary { background: #b8f675; color: #14210b; }
+.community-primary:hover { background: #cbff98; }
+.community-primary:disabled { opacity: .5; cursor: wait; }
+.community-secondary { background: #ffffff0d; border: 1px solid #ffffff26; color: #e5efdf; }
+.community-feature-number { position: absolute; right: 24px; bottom: 22px; font-size: 10px; letter-spacing: 3px; color: #e4efd2; }
+.community-catalog, .community-local { margin-top: 32px; }
+.community-section-heading h2 { font-size: 23px; font-weight: 550; }
+.community-section-heading .community-eyebrow { margin-bottom: 5px; }
+.community-section-heading button { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #b8c6b5; }
+.community-catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 15px; }
+.community-catalog-card { background: #151e18; border: 1px solid #2a382c; border-radius: 12px; overflow: hidden; }
+.community-catalog-art { height: 110px; background: #233b26; position: relative; }
+.community-catalog-art img { width: 100%; height: 100%; object-fit: cover; }
+.community-catalog-art span { position: absolute; left: 12px; bottom: 10px; background: #0b100edc; color: #caf0ac; font-size: 9px; padding: 5px 8px; border-radius: 4px; letter-spacing: 1px; }
+.community-catalog-body { padding: 18px; }
+.community-catalog-body h3 { font-size: 18px; overflow-wrap: anywhere; }
+.community-catalog-body p { color: #9cad9d; font-size: 12px; margin: 9px 0 16px; min-height: 36px; overflow-wrap: anywhere; }
+.community-catalog-body .community-primary { width: 100%; padding: 10px; }
+.community-empty { border: 1px dashed #3c4c3b; padding: 24px; border-radius: 12px; color: #9eaf9e; font-size: 13px; line-height: 1.8; }
+.community-empty strong { color: #e1ebdc; display: block; font-size: 17px; }
+.community-error { color: #ffc2ab; font-size: 12px; padding: 10px 0; }
+.community-local-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.community-local-grid button { display: flex; align-items: center; gap: 14px; padding: 20px; background: #141b16; border: 1px solid #28332a; border-radius: 10px; text-align: left; color: #acc998; }
+.community-local-grid button:hover { border-color: #759b58; }
+.community-local-grid span { min-width: 0; flex: 1; }
+.community-local-grid strong { display: block; color: #e0e9dc; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.community-local-grid small { display: block; font-size: 10px; color: #8c9e8e; margin-top: 5px; }
+.orbit-canvas { background: #0b100e; }
+.orbit-titlebar { background: #111816; }
+@media (max-width: 1100px) {
+  .community-home { padding-right: 24px; padding-left: 248px; }
+  .community-feature-content { padding: 26px; }
+}
