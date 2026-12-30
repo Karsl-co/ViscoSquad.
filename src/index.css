@@ -1,0 +1,839 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --orbit-accent: #0ea5e9;
+    --orbit-accent-rgb: 14, 165, 233;
+    --orbit-accent-end: #6366f1;
+    --orbit-accent-text: #7dd3fc;
+
+    --orbit-bg: #0b0d11;
+    --orbit-panel: rgba(18, 22, 31, 0.9);
+    --orbit-panel-solid: #12161f;
+    --orbit-card: rgba(18, 22, 31, 0.9);
+    --orbit-card-solid: #12161f;
+    --orbit-input: #0b0e13;
+    --orbit-border: rgba(255, 255, 255, 0.08);
+    --orbit-text: #f4f4f5;
+    --orbit-muted: #94a3b8;
+
+    /* Superficies del rediseño minimalista */
+    --orbit-titlebar: #090b0e;
+    --orbit-sidebar: #0b0d11;
+    --orbit-canvas: #0d1117;
+    --orbit-canvas-glow: #131b26;
+    --orbit-nav-active: #181d27;
+    --orbit-primary-bg: #ffffff;
+    --orbit-primary-bg-hover: #f4f4f5;
+    --orbit-primary-text: #090b0e;
+    --orbit-status: #10b981;
+    --orbit-topbar-h: 3rem;
+
+    /* Paleta comunitaria (sobrescrita por tema/propuesta) */
+    --community-accent: #b8f675;
+    --community-accent-strong: #cbff98;
+    --community-sidebar-bg: #111816;
+    --community-sidebar-border: #26312b;
+    --community-sidebar-text: #c5cec7;
+    --community-sidebar-hover: #253128;
+    --community-sidebar-active-bg: #b8f675;
+    --community-sidebar-active-text: #17210f;
+    --community-sidebar-muted: #849386;
+    --community-brand-text: #f2f6ef;
+    --community-canvas-bg: #0b100e;
+    --community-titlebar-bg: #111816;
+    --community-home-bg: #0b100e;
+    --community-card-bg: #151e18;
+    --community-card-border: #2a382c;
+    --community-text: #edf3eb;
+    --community-muted: #9cad9d;
+    --community-feature-bg: #19251b;
+    --community-feature-border: #3c4b34;
+
+    color-scheme: dark;
+    background: var(--orbit-bg);
+    color: var(--orbit-text);
+    font-family: var(--orbit-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  :root[data-theme='oled'] {
+    --orbit-bg: #000000;
+    --orbit-panel: rgba(8, 9, 12, 0.92);
+    --orbit-panel-solid: #08090c;
+    --orbit-card: rgba(12, 14, 19, 0.94);
+    --orbit-card-solid: #0c0e13;
+    --orbit-input: #06070a;
+    --orbit-border: rgba(255, 255, 255, 0.09);
+    --orbit-titlebar: #000000;
+    --orbit-sidebar: #000000;
+    --orbit-canvas: #030405;
+    --orbit-canvas-glow: #0a0f16;
+    --orbit-nav-active: #12161f;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --orbit-bg: #eef2f7;
+    --orbit-panel: rgba(255, 255, 255, 0.88);
+    --orbit-panel-solid: #ffffff;
+    --orbit-card: rgba(255, 255, 255, 0.94);
+    --orbit-card-solid: #ffffff;
+    --orbit-input: #f1f5f9;
+    --orbit-border: rgba(15, 23, 42, 0.1);
+    --orbit-text: #0f172a;
+    --orbit-muted: #475569;
+    --orbit-titlebar: #e4e9f0;
+    --orbit-sidebar: #f4f6f9;
+    --orbit-canvas: #eef2f7;
+    --orbit-canvas-glow: #dde6f2;
+    --orbit-nav-active: #e2e8f0;
+    --orbit-primary-bg: #090b0e;
+    --orbit-primary-bg-hover: #1f2937;
+    --orbit-primary-text: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--orbit-font-display);
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--orbit-font-mono);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+    color: var(--orbit-text);
+  }
+
+  ::selection {
+    background: rgba(var(--orbit-accent-rgb), 0.32);
+    color: #ffffff;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.22) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.38);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--orbit-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .orbit-surface {
+    background: var(--orbit-bg);
+    color: var(--orbit-text);
+  }
+
+  /* Barra superior (32px) */
+  .orbit-titlebar {
+    background: var(--orbit-titlebar);
+    border-bottom: 1px solid var(--orbit-border);
+  }
+
+  /* Barra lateral izquierda */
+  .orbit-sidebar {
+    background: var(--orbit-sidebar);
+    border-right: 1px solid var(--orbit-border);
+  }
+
+  .orbit-nav-active {
+    background: var(--orbit-nav-active);
+  }
+
+  /* Lienzo central con degradado radial azul-pizarra muy sutil */
+  .orbit-canvas {
+    position: relative;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 38%, var(--orbit-canvas-glow) 0%, transparent 72%),
+      var(--orbit-canvas);
+  }
+
+  /* Campo estelar casi imperceptible para la vista Jugar */
+  .orbit-stars {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0.32;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.55), transparent 60%),
+      radial-gradient(1px 1px at 78% 12%, rgba(255, 255, 255, 0.45), transparent 60%),
+      radial-gradient(1px 1px at 34% 72%, rgba(255, 255, 255, 0.35), transparent 60%),
+      radial-gradient(1px 1px at 88% 64%, rgba(255, 255, 255, 0.5), transparent 60%),
+      radial-gradient(1px 1px at 56% 28%, rgba(255, 255, 255, 0.3), transparent 60%),
+      radial-gradient(1px 1px at 22% 46%, rgba(255, 255, 255, 0.28), transparent 60%),
+      radial-gradient(1px 1px at 66% 84%, rgba(255, 255, 255, 0.35), transparent 60%),
+      radial-gradient(1.5px 1.5px at 92% 34%, rgba(255, 255, 255, 0.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 6% 82%, rgba(255, 255, 255, 0.32), transparent 60%);
+  }
+
+  :root[data-theme='light'] .orbit-stars {
+    display: none;
+  }
+
+  /* Tarjeta translúcida minimalista */
+  .orbit-card {
+    border: 1px solid var(--orbit-border);
+    background: var(--orbit-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Botón principal: blanco puro con texto negro */
+  .orbit-btn-play {
+    background: var(--orbit-primary-bg);
+    color: var(--orbit-primary-text);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.4) inset,
+      0 14px 34px -14px rgba(255, 255, 255, 0.28);
+    transition:
+      background-color 0.16s ease,
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .orbit-btn-play:hover:not(:disabled) {
+    background: var(--orbit-primary-bg-hover);
+  }
+
+  .orbit-status-dot {
+    background: var(--orbit-status);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+  }
+
+  .orbit-glass {
+    border: 1px solid var(--orbit-border);
+    background: var(--orbit-panel);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 18px 40px -20px rgba(0, 0, 0, 0.55);
+  }
+
+  .sk-card {
+    border-radius: 1rem;
+    border: 1px solid var(--orbit-border);
+    background: var(--orbit-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px -20px rgba(0, 0, 0, 0.5);
+  }
+
+  .sk-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--orbit-border);
+    background: var(--orbit-input);
+    padding: 0.625rem 0.875rem;
+    font-size: 13px;
+    color: var(--orbit-text);
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .sk-input::placeholder {
+    color: #64748b;
+  }
+
+  .sk-input:focus {
+    border-color: var(--orbit-accent);
+    outline: none;
+  }
+
+  .sk-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-45;
+    background: var(--orbit-primary-bg);
+    color: var(--orbit-primary-text);
+    box-shadow: 0 8px 22px -12px rgba(255, 255, 255, 0.35);
+  }
+
+  .sk-btn-primary:hover:not(:disabled) {
+    background: var(--orbit-primary-bg-hover);
+  }
+
+  .sk-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-45;
+    border: 1px solid var(--orbit-border);
+    background: var(--orbit-card-solid);
+    color: var(--orbit-text);
+  }
+
+  /* Marco frameless estilo Apple con bordes redondeados 16px, borde sutil y sombra profunda */
+  .orbyn-window-frame {
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 24px 64px -12px rgba(0, 0, 0, 0.82),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .orbyn-window-maximized {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Paneles de cristal esmerilado flotantes sobre portadas Hero */
+  .orbyn-hero-glass {
+    background: rgba(8, 10, 15, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    box-shadow:
+      0 18px 46px -14px rgba(0, 0, 0, 0.78),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Ocultar scrollbar en el dock lateral vertical manteniendo scroll táctil */
+  .orbyn-no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .orbyn-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Compositor-only, max 2% zoom. */
+  .orbyn-ken-burns {
+    animation: orbynKenBurns 22s ease-in-out infinite alternate;
+    transform-origin: center center;
+  }
+
+  .orbyn-shader-particle {
+    animation-name: orbynShaderFloat;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+  }
+
+  .orbyn-paused,
+  .orbyn-paused * {
+    animation-play-state: paused !important;
+  }
+
+  .sk-btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Utilidades de acento dinámico */
+  .orbit-accent-bg {
+    background-color: var(--orbit-accent);
+  }
+
+  .orbit-accent-gradient {
+    background: linear-gradient(135deg, var(--orbit-accent), var(--orbit-accent-end));
+    box-shadow: 0 6px 18px -6px rgba(var(--orbit-accent-rgb), 0.5);
+  }
+
+  .orbit-accent-pill {
+    background-color: var(--orbit-accent);
+    box-shadow: 0 0 20px rgba(var(--orbit-accent-rgb), 0.45);
+  }
+
+  .orbit-accent-soft {
+    border: 1px solid rgba(var(--orbit-accent-rgb), 0.42);
+    background-color: rgba(var(--orbit-accent-rgb), 0.14);
+  }
+
+  .orbit-accent-text {
+    color: var(--orbit-accent-text);
+  }
+
+  .orbit-accent-border {
+    border-color: var(--orbit-accent);
+  }
+}
+
+@layer utilities {
+  .pixelated {
+    image-rendering: pixelated;
+  }
+}
+
+/* Adaptación de contraste global para tema Claro (macOS Light) */
+:root[data-theme='light'] .orbit-glass {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 12px 30px -18px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme='light'] .sk-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px -16px rgba(15, 23, 42, 0.14);
+}
+
+:root[data-theme='light'] [class*='bg-[#0B0D11]'],
+:root[data-theme='light'] [class*='bg-[#0F1218]'] {
+  background-color: #e8edf4 !important;
+}
+
+:root[data-theme='light'] [class*='bg-[#13161D]'],
+:root[data-theme='light'] [class*='bg-[#101319]'] {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+:root[data-theme='light'] [class*='bg-[#181C25]'],
+:root[data-theme='light'] [class*='bg-[#1E2330]'] {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme='light'] [class*='border-white/'] {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+:root[data-theme='light'] .text-white:not(.sk-btn-primary):not(.orbit-btn-play):not(.orbit-accent-pill):not(.orbit-accent-bg):not(.orbit-accent-gradient):not(.bg-rose-600),
+:root[data-theme='light'] .text-slate-100,
+:root[data-theme='light'] .text-zinc-100,
+:root[data-theme='light'] .text-slate-200,
+:root[data-theme='light'] .text-zinc-200 {
+  color: #0f172a;
+}
+
+:root[data-theme='light'] .text-slate-300,
+:root[data-theme='light'] .text-zinc-300,
+:root[data-theme='light'] .text-slate-400,
+:root[data-theme='light'] .text-zinc-400 {
+  color: #475569;
+}
+
+:root[data-theme='light'] .text-slate-500,
+:root[data-theme='light'] .text-zinc-500 {
+  color: #64748b;
+}
+
+:root[data-theme='light'] .sk-btn-primary,
+:root[data-theme='light'] .sk-btn-primary *,
+:root[data-theme='light'] .orbit-btn-play,
+:root[data-theme='light'] .orbit-btn-play * {
+  color: var(--orbit-primary-text) !important;
+}
+
+:root[data-theme='light'] .orbit-accent-gradient,
+:root[data-theme='light'] .orbit-accent-gradient *,
+:root[data-theme='light'] .orbit-accent-pill,
+:root[data-theme='light'] .orbit-accent-pill *,
+:root[data-theme='light'] .orbit-accent-bg,
+:root[data-theme='light'] .orbit-accent-bg * {
+  color: #ffffff !important;
+}
+
+/* Adaptación OLED puro */
+:root[data-theme='oled'] [class*='bg-[#0B0D11]'],
+:root[data-theme='oled'] [class*='bg-[#0F1218]'] {
+  background-color: #000000 !important;
+}
+
+:root[data-theme='oled'] [class*='bg-[#13161D]'],
+:root[data-theme='oled'] [class*='bg-[#101319]'] {
+  background-color: rgba(8, 9, 12, 0.94) !important;
+}
+
+:root[data-theme='oled'] [class*='bg-[#181C25]'] {
+  background-color: #0e1015 !important;
+}
+
+/* Slider estilo macOS para RAM */
+.ram-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--orbit-accent) var(--fill, 0%),
+    rgba(148, 163, 184, 0.2) var(--fill, 0%)
+  );
+  outline: none;
+}
+
+.ram-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--orbit-accent);
+  box-shadow: 0 2px 10px rgba(var(--orbit-accent-rgb), 0.45);
+  cursor: pointer;
+}
+
+.block-icon image {
+  image-rendering: pixelated;
+}
+
+/* Modo compacto */
+:root[data-compact='true'] .sk-workspace,
+.compact .sk-workspace {
+  padding: 0.9rem 1.15rem !important;
+}
+
+:root[data-compact='true'] .sk-card,
+.compact .sk-card {
+  border-radius: 0.85rem;
+}
+
+/* Proteger contraste de los controles flotantes sobre la portada Hero en tema Claro */
+:root[data-theme='light'] .orbyn-hero-overlay .text-white {
+  color: #ffffff !important;
+}
+:root[data-theme='light'] .orbyn-hero-overlay .text-zinc-200 {
+  color: #e4e4e7 !important;
+}
+:root[data-theme='light'] .orbyn-hero-overlay .text-zinc-300 {
+  color: #d4d4d8 !important;
+}
+:root[data-theme='light'] .orbyn-hero-overlay .text-zinc-400 {
+  color: #a1a1aa !important;
+}
+:root[data-theme='light'] .orbyn-hero-overlay .orbyn-hero-glass {
+  background: rgba(9, 11, 16, 0.68) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+@keyframes orbynKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-0.3%, -0.2%, 0) scale(1.02);
+  }
+}
+
+@keyframes orbynShaderFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(24px, -110px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* ================================================================== */
+/* Propuestas visuales (Theme presets) y temas de superficie           */
+/* ================================================================== */
+
+:root {
+  --preset-bg-base: #0b0d11;
+  --preset-bg-panel: #12161f;
+  --preset-bg-elev: #181c25;
+  --preset-bg-input: #0b0e13;
+  --preset-border: rgba(255, 255, 255, 0.08);
+  --preset-text: #f4f4f5;
+  --preset-muted: #94a3b8;
+  --preset-shadow: rgba(0, 0, 0, 0.55);
+}
+
+/* --- Rojo Carmesí --- */
+:root[data-preset='rojo'] {
+  --preset-bg-base: #120607;
+  --preset-bg-panel: #1d0c0f;
+  --preset-bg-elev: #291216;
+  --preset-bg-input: #0c0405;
+  --preset-border: rgba(248, 113, 113, 0.16);
+  --preset-text: #fff1f2;
+  --preset-muted: #d4a5a5;
+  --preset-shadow: rgba(0, 0, 0, 0.65);
+  --orbit-status: #ef4444;
+  --community-accent: #ef4444;
+  --community-accent-strong: #f87171;
+  --community-sidebar-bg: #100506;
+  --community-sidebar-border: #3a1519;
+  --community-sidebar-text: #e7c9c9;
+  --community-sidebar-hover: #2a1013;
+  --community-sidebar-active-bg: #ef4444;
+  --community-sidebar-active-text: #fff5f5;
+  --community-sidebar-muted: #b98383;
+  --community-brand-text: #fff1f2;
+  --community-canvas-bg: #120607;
+  --community-titlebar-bg: #100506;
+  --community-home-bg: #120607;
+  --community-card-bg: #1f0d10;
+  --community-card-border: #3f171c;
+  --community-text: #fff1f2;
+  --community-muted: #d4a5a5;
+  --community-feature-bg: #2a1013;
+  --community-feature-border: #5b2027;
+}
+
+/* --- Minecraft --- */
+:root[data-preset='minecraft'] {
+  --preset-bg-base: #1e1b16;
+  --preset-bg-panel: #2b2720;
+  --preset-bg-elev: #373229;
+  --preset-bg-input: #14120e;
+  --preset-border: rgba(214, 197, 160, 0.2);
+  --preset-text: #f4f1e8;
+  --preset-muted: #bdb199;
+  --preset-shadow: rgba(0, 0, 0, 0.7);
+  --orbit-status: #7cbd56;
+  --orbit-primary-bg: #7cbd56;
+  --orbit-primary-bg-hover: #93d16c;
+  --orbit-primary-text: #10200a;
+  --community-accent: #7cbd56;
+  --community-accent-strong: #96d86e;
+  --community-sidebar-bg: #2b2419;
+  --community-sidebar-border: #4a3d2a;
+  --community-sidebar-text: #e9dfc9;
+  --community-sidebar-hover: #3d3323;
+  --community-sidebar-active-bg: #7cbd56;
+  --community-sidebar-active-text: #14210b;
+  --community-sidebar-muted: #b9a98a;
+  --community-brand-text: #f4f1e8;
+  --community-canvas-bg: #1e1b16;
+  --community-titlebar-bg: #2b2419;
+  --community-home-bg: #1e1b16;
+  --community-card-bg: #2e2a22;
+  --community-card-border: #554b3a;
+  --community-text: #f4f1e8;
+  --community-muted: #bdb199;
+  --community-feature-bg: #3a3327;
+  --community-feature-border: #6b5c40;
+}
+
+/* --- Neón Violeta --- */
+:root[data-preset='violeta'] {
+  --preset-bg-base: #0d0818;
+  --preset-bg-panel: #170f26;
+  --preset-bg-elev: #211635;
+  --preset-bg-input: #090512;
+  --preset-border: rgba(192, 132, 252, 0.18);
+  --preset-text: #f5f0ff;
+  --preset-muted: #b9a9d6;
+  --preset-shadow: rgba(0, 0, 0, 0.65);
+  --orbit-status: #c084fc;
+  --community-accent: #c084fc;
+  --community-accent-strong: #d8b4fe;
+  --community-sidebar-bg: #130c22;
+  --community-sidebar-border: #2c1f47;
+  --community-sidebar-text: #d8cfea;
+  --community-sidebar-hover: #241839;
+  --community-sidebar-active-bg: #c084fc;
+  --community-sidebar-active-text: #1a0b2e;
+  --community-sidebar-muted: #9c8fbe;
+  --community-brand-text: #f5f0ff;
+  --community-canvas-bg: #0d0818;
+  --community-titlebar-bg: #130c22;
+  --community-home-bg: #0d0818;
+  --community-card-bg: #181026;
+  --community-card-border: #35265a;
+  --community-text: #f5f0ff;
+  --community-muted: #b9a9d6;
+  --community-feature-bg: #1f1436;
+  --community-feature-border: #4c3580;
+}
+
+/* Superficies oscuras de las propuestas (el modo Claro/OLED manda sobre ellas) */
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) {
+  --orbit-bg: var(--preset-bg-base);
+  --orbit-input: var(--preset-bg-input);
+  --orbit-border: var(--preset-border);
+  --orbit-text: var(--preset-text);
+  --orbit-muted: var(--preset-muted);
+  --orbit-titlebar: var(--community-titlebar-bg);
+  --orbit-sidebar: var(--community-sidebar-bg);
+  --orbit-canvas: var(--community-canvas-bg);
+  --orbit-canvas-glow: var(--preset-bg-elev);
+  --orbit-nav-active: var(--preset-bg-elev);
+  --orbit-panel: color-mix(in srgb, var(--preset-bg-panel) 92%, transparent);
+  --orbit-panel-solid: var(--preset-bg-panel);
+  --orbit-card: color-mix(in srgb, var(--preset-bg-panel) 92%, transparent);
+  --orbit-card-solid: var(--preset-bg-panel);
+}
+
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#0B0D11]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#090B0E]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#07090D]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#080A0F]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#0B0E15]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#0D1117]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#0D1118]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#0F1218]'] {
+  background-color: var(--preset-bg-base) !important;
+}
+
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#101319]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#12161F]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#13161D]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#0F131B]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#141821]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#0C0F16]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#151B26]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#161B26]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#171D28]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#1A2030]'] {
+  background-color: var(--preset-bg-panel) !important;
+}
+
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#181C25]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#181D27]'],
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='bg-[#1E2330]'] {
+  background-color: var(--preset-bg-elev) !important;
+}
+
+:root:is([data-preset='rojo'], [data-preset='minecraft'], [data-preset='violeta']):not([data-theme='light']):not([data-theme='oled']) [class*='border-white/'] {
+  border-color: var(--preset-border) !important;
+}
+
+/* Minecraft: aspecto de bloques (bordes duros, sombras sólidas, esquinas rectas) */
+:root[data-preset='minecraft']:not([data-theme='light']):not([data-theme='oled']) .sk-card,
+:root[data-preset='minecraft']:not([data-theme='light']):not([data-theme='oled']) .sk-input,
+:root[data-preset='minecraft']:not([data-theme='light']):not([data-theme='oled']) .sk-btn-primary,
+:root[data-preset='minecraft']:not([data-theme='light']):not([data-theme='oled']) .sk-btn-secondary,
+:root[data-preset='minecraft']:not([data-theme='light']):not([data-theme='oled']) .community-feature,
+:root[data-preset='minecraft']:not([data-theme='light']):not([data-theme='oled']) .community-catalog-card,
+:root[data-preset='minecraft']:not([data-theme='light']):not([data-theme='oled']) .community-empty,
+:root[data-preset='minecraft']:not([data-theme='light']):not([data-theme='oled']) .community-local-grid button {
+  border-radius: 4px !important;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.55) !important;
+}
+
+:root[data-preset='minecraft']:not([data-theme='light']):not([data-theme='oled']) .orbit-canvas {
+  background-image:
+    linear-gradient(rgba(214, 197, 160, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 197, 160, 0.045) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 55% at 50% 38%, var(--orbit-canvas-glow) 0%, transparent 72%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+}
+
+:root[data-preset='minecraft'] .community-sidebar nav button[aria-current],
+:root[data-preset='minecraft'] .community-primary,
+:root[data-preset='minecraft'] .orbit-btn-play {
+  border-radius: 3px !important;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5) !important;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+}
+
+/* El modo OLED puro mantiene negro absoluto aunque haya una propuesta activa */
+:root[data-theme='oled'] {
+  --community-sidebar-bg: #000000;
+  --community-titlebar-bg: #000000;
+  --community-canvas-bg: #030405;
+  --community-home-bg: #030405;
+  --community-card-bg: #0c0e13;
+  --community-card-border: #1c2029;
+}
+
+/* El modo Claro manda sobre las propuestas en superficies (tinta y acento se conservan) */
+:root[data-theme='light'] {
+  --orbit-status: #10b981;
+  --orbit-primary-bg: #090b0e;
+  --orbit-primary-bg-hover: #1f2937;
+  --orbit-primary-text: #ffffff;
+  --community-accent: var(--orbit-accent);
+  --community-accent-strong: var(--orbit-accent);
+  --community-sidebar-bg: #f4f6f9;
+  --community-sidebar-border: #dbe2ea;
+  --community-sidebar-text: #334155;
+  --community-sidebar-hover: #e7edf4;
+  --community-sidebar-active-bg: var(--orbit-accent);
+  --community-sidebar-active-text: #ffffff;
+  --community-sidebar-muted: #64748b;
+  --community-brand-text: #0f172a;
+  --community-canvas-bg: #eef2f7;
+  --community-titlebar-bg: #e4e9f0;
+  --community-home-bg: #eef2f7;
+  --community-card-bg: #ffffff;
+  --community-card-border: #dbe2ea;
+  --community-text: #0f172a;
+  --community-muted: #475569;
+  --community-feature-bg: #ffffff;
+  --community-feature-border: #dbe2ea;
+}
+
+/* Remapeo del acento histórico (#0EA5E9 / sky) al acento dinámico */
+[class~='text-[#0EA5E9]'],
+[class~='text-sky-300'],
+[class~='text-sky-400'],
+[class~='text-sky-500'] {
+  color: var(--orbit-accent-text) !important;
+}
+
+[class~='bg-[#0EA5E9]'] {
+  background-color: var(--orbit-accent) !important;
+}
+
+[class~='border-[#0EA5E9]'],
+[class~='border-sky-400'],
+[class~='border-sky-500'] {
+  border-color: var(--orbit-accent) !important;
+}
+
+/* Las portadas y tarjetas de la vista Inicio respetan el modo claro */
+:root[data-theme='light'] .community-sidebar {
+  color: var(--community-sidebar-text);
+}
+
+:root[data-theme='light'] .community-home {
+  color: var(--community-text);
+}
+
+:root[data-theme='light'] .community-feature::after {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 42%, rgba(255, 255, 255, 0.12) 100%);
+}

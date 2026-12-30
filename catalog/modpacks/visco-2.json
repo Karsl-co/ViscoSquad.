@@ -1,0 +1,27 @@
+{
+  "id": "visco-2",
+  "name": "Viscoland",
+  "description": "Server de la viscoSquad",
+  "author": "Posho",
+  "icon": "assets/modpacks/visco-2.jpg",
+  "tags": [],
+  "featured": true,
+  "retired": false,
+  "links": [],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "minecraft": "1.20.1",
+      "loader": "forge",
+      "loaderVersion": "47.4.28",
+      "format": "zip",
+      "downloadUrl": "https://github.com/Posho07208/RustCraft-Catalog/releases/download/v1.0.0/visco.2.zip",
+      "fileName": "visco.2.zip",
+      "sha256": "c79f60bd30d9b4b6d7b2bc6d6d6fc24ccdc4bca2b3cd42193fb670b6c83e18af",
+      "size": 23833,
+      "changelog": "",
+      "releasedAt": "2026-12-13T18:26:54.948Z",
+      "javaMajor": 17
+    }
+  ]
+}
